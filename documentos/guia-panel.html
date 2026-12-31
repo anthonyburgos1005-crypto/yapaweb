@@ -1,0 +1,27 @@
+<section class="p"><div class="h"><img src="%OSCURO%" alt="Yapaweb"><span>Guía para activar el panel</span></div>
+<h1>Activa tu panel en 7 pasos</h1><p class="g">Se hace una sola vez. Los nombres de los menús de Supabase pueden cambiar un poco.</p>
+<h2>Prepara la base de datos</h2>
+<div class="c"><b class="n">1. Crea tu cuenta</b>Entra a supabase.com, crea una cuenta con tu correo y luego un proyecto llamado «yapaweb». Elige la región de São Paulo, la más cercana. Guarda bien la contraseña de la base.</div>
+<div class="c"><b class="n">2. Crea las tablas</b>Abre <b>SQL Editor</b>, pega todo el archivo <b>supabase/migrations/0001_inicio.sql</b> y presiona <b>Run</b>. Debe terminar sin errores.</div>
+<div class="c"><b class="n">3. Cierra el registro público</b>En <b>Authentication</b>, busca los ajustes de inicio de sesión y desactiva que se registren usuarios nuevos. Así solo entra quien tú agregues.</div>
+<h2>Crea tu usuario de dueño</h2>
+<div class="c"><b class="n">4. Agrégate</b>En <b>Authentication &gt; Users</b>, elige <b>Add user</b>. Escribe tu correo y una contraseña larga que no uses en otro sitio. Deja el correo confirmado.</div>
+<div class="c"><b class="n">5. Date permiso de administrador</b>En <b>SQL Editor</b>, ejecuta esta línea con tu correo:</div>
+<p class="foto" style="margin:0 0 14px"><b>insert into public.administradores select id from auth.users where email = 'TU-CORREO';</b></p>
+<h2>Conecta tu web</h2>
+<div class="c"><b class="n">6. Pega los dos datos</b>En la carpeta yapaweb, copia <b>.env.example</b> con el nombre <b>.env.local</b>. Desde los ajustes del proyecto (API Keys), pega la dirección (URL) y la clave <b>publishable</b>. <b>Nunca uses ni compartas la clave «secret» o «service_role»</b>: abre toda la base.</div>
+<div class="c"><b class="n">7. Compila y sube</b>Ejecuta <b>npm install</b> y <b>npm run build</b>, y sube el contenido de la carpeta <b>out</b> a tu hosting. Tu panel queda en <b>yapaweb.com/panel</b>.</div>
+<div class="f"><span>Yapaweb · Guía del panel</span><span>Pág. 1 de 2</span></div></section>
+<section class="p"><div class="h"><img src="%OSCURO%" alt="Yapaweb"><span>Guía para activar el panel</span></div>
+<h1>Cómo se usa cada día</h1>
+<h2>Llega un cliente nuevo</h2>
+<div class="c"><b class="n">La solicitud aparece sola</b>Cuando alguien termina el cotizador, la ves en <b>Solicitudes</b>. Respóndele por WhatsApp desde ahí.</div>
+<div class="c"><b class="n">Aprobó el boceto</b>Presiona <b>Crear proyecto</b>. El panel llena los datos y calcula las cuotas de tu cotización. Puedes cambiar el total si acordaste otro precio.</div>
+<div class="c"><b class="n">Dale acceso</b>Escribe su correo en su ficha. En Supabase, <b>Add user</b> con ese mismo correo y una contraseña temporal. Envíasela y pídele que la cambie en <b>Mi cuenta</b>.</div>
+<h2>Mientras trabajas</h2>
+<div class="c"><b class="n">Marca la etapa y publica novedades</b>El cliente las ve al entrar. No recibe un aviso automático, así que escríbele por WhatsApp si es urgente.</div>
+<div class="c"><b class="n">Registra cada pago</b>Marca el medio y la fecha. El resumen te muestra lo vencido, lo que viene en 30 días y los dominios por renovar.</div>
+<div class="c"><b class="n">Mantenimiento y renovaciones</b>Se agregan como un cobro dentro del proyecto. Los botones ya traen S/ 15, S/ 120 o S/ 165.</div>
+<div class="note"><b>El plan gratuito de Supabase alcanza para empezar, con dos cuidados.</b><br>Se pausa si nadie lo usa durante una semana: entra a tu panel seguido. Tampoco hace copias de seguridad automáticas: una vez al mes, descarga tus tablas desde <b>Table Editor</b>. El plan de pago las incluye.</div>
+<h2>Datos de tus clientes</h2><p>Guarda solo lo necesario. Si alguien pide borrar sus datos, hazlo desde Solicitudes o Clientes, y elimina también su usuario en Supabase. Consulta con un abogado si debes inscribir tu banco de datos según la Ley 29733.</p>
+<div class="f"><span>Yapaweb · Guía del panel</span><span>Pág. 2 de 2</span></div></section>
