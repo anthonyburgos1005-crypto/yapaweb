@@ -16,7 +16,7 @@ export function Yapa() {
       <div className="marco">
         <h2 id="t-yapa" data-rev="">Siempre hay una yapa.</h2>
         <div className="yapa-texto">
-          <p data-rev="">En el mercado, la yapa es lo que la casera te pone de más. Aquí también: esto viene con tu proyecto, sin pagar aparte.</p>
+          <p data-rev="">La yapa es lo que la casera te pone de más. Aquí también: todo esto viene incluido, sin pagar aparte.</p>
           <div className="selector" role="group" aria-label="Elige un plan para ver su yapa" data-rev="">
             {ids.map((i) => <button key={i} aria-pressed={plan === i} onClick={() => setPlan(i)}>{i === 'panel' ? 'Tienda + panel' : PLANES[i].nombre}</button>)}
           </div>

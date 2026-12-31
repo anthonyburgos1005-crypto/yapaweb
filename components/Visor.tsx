@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { BASE } from '@/lib/base';
 import type { Proyecto } from '@/lib/sitio';
 import { Ventana } from './Ventana';
 const vistas = [['escritorio', 'Computadora', 1200], ['tablet', 'Tablet', 768], ['movil', 'Celular', 585], ['vivo', 'En vivo', 0]] as const;
@@ -8,7 +9,7 @@ export function Visor({ p }: { p: Proyecto }) {
   const [v, setV] = useState<V>('escritorio');
   const dialogo = useRef<HTMLDialogElement>(null);
   const foto = v === 'vivo' ? 'escritorio' : v;
-  const img = (<img src={`/proyectos/${p.id}-${foto}-larga.webp`} alt={`Página de ${p.nombre} en ${foto === 'movil' ? 'celular' : foto === 'tablet' ? 'tablet' : 'computadora'}`} />);
+  const img = (<img src={`${BASE}/proyectos/${p.id}-${foto}-larga.webp`} alt={`Página de ${p.nombre} en ${foto === 'movil' ? 'celular' : foto === 'tablet' ? 'tablet' : 'computadora'}`} />);
   return (
     <section className="visor marco" aria-labelledby="t-visor">
       <div className="visor-cab"><h2 id="t-visor">Recorre la página</h2>

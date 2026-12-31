@@ -2,7 +2,16 @@
 
 Sitio público de Yapaweb: Next.js (App Router), TypeScript estricto y Motion. Se exporta como archivos estáticos, así que funciona en cualquier hosting.
 
-## Publicar en yapaweb.com
+## GitHub
+- Cada cambio se prueba solo. Al llegar a `main`, la web se publica en GitHub Pages (`.github/workflows/web.yml`).
+- Con dominio propio: conecta el dominio en Settings > Pages y crea la variable `DOMINIO` con `yapaweb.com`.
+- El contrato y los PDF no se suben: el repositorio es público y llevan datos personales. Guárdalos aparte.
+- `npm run github` compila la versión para la dirección gratuita, en `out-github`.
+
+## Modelo del panel de ventas
+Está en `/panel-de-ventas/` y en la portada. Usa datos inventados y no guarda nada. Lógica en `lib/tienda.ts`, pantalla en `components/ModeloPanel.tsx`.
+
+## Publicar en otro hosting
 1. Registra el dominio y contrata un hosting con SSL.
 2. `npm install` y luego `npm run build`. La web queda en la carpeta `out/`.
 3. Sube **el contenido** de `out/` a `public_html` (o la carpeta pública de tu hosting).

@@ -27,9 +27,9 @@ export function Cabecera() {
     <header className={`cabecera${bajo || abierto ? ' con-fondo' : ''}`}>
       <Link href="/" className="marca" aria-label="Yapaweb, ir al inicio"><Logo /></Link>
       <nav id="menu" className={abierto ? 'abierto' : ''} aria-label="Principal">
-        <Link href="/" aria-current={ruta === '/' ? 'page' : undefined} onClick={() => setAbierto(false)}>Inicio</Link>
+        <Link href="/" className="solo-movil" aria-current={ruta === '/' ? 'page' : undefined} onClick={() => setAbierto(false)}>Inicio</Link>
         {MENU.map((m) => <Link key={m.h} href={m.h} aria-current={ruta.startsWith(m.h) ? 'page' : undefined} onClick={() => setAbierto(false)}>{m.t}</Link>)}
-        <Link href="/cotizador/" className="boton lima" onClick={() => setAbierto(false)}>Empecemos tu proyecto <Flecha /></Link>
+        <Link href="/cotizador/" className="boton lima" onClick={() => setAbierto(false)}>Calcular mi precio <Flecha /></Link>
       </nav>
       <button ref={boton} className="menu-boton" aria-expanded={abierto} aria-controls="menu" onClick={() => setAbierto(!abierto)}>{abierto ? 'Cerrar' : 'Menú'}</button>
     </header>

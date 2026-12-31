@@ -7,9 +7,9 @@ import { PROYECTOS, wa } from '@/lib/sitio';
 import { codigo, esquema, EXTRAS, mensaje, type Datos, type Tipo } from '@/lib/solicitud';
 
 const TIPOS: { id: Tipo; t: string; d: string }[] = [
-  { id: 'web', t: 'Página web', d: 'Mostrar mi negocio y recibir mensajes' }, { id: 'tienda', t: 'Tienda virtual', d: 'Que armen su pedido solos' },
-  { id: 'panel', t: 'Tienda + panel', d: 'Vender y controlar ventas y stock' }, { id: 'sistema', t: 'Sistema a medida', d: 'Reservas, GPS, automatización u otro' }];
-const TITULOS = ['¿Qué necesita tu negocio?', '¿Cuánto vas a mostrar?', '¿Quieres dominio propio?', '¿A quién le respondemos?', 'Tu cotización está lista'];
+  { id: 'web', t: 'Página web', d: 'Quiero que me encuentren y me escriban' }, { id: 'tienda', t: 'Tienda virtual', d: 'Quiero que hagan su pedido en mi web' },
+  { id: 'panel', t: 'Tienda + panel', d: 'Quiero vender y controlar mi stock' }, { id: 'sistema', t: 'Sistema a medida', d: 'Reservas, GPS u otra idea' }];
+const TITULOS = ['¿Qué necesita tu negocio?', '¿Cuántos productos tienes?', '¿Quieres tu propia dirección en internet?', '¿A quién le respondemos?', 'Tu cotización está lista'];
 const vacio = { nombre: '', negocio: '', celular: '', rubro: '', detalle: '', acepta: false };
 
 export function Cotizador() {
@@ -71,10 +71,10 @@ export function Cotizador() {
               <p>{extraProductos(productos) ? `50 incluidos, y ${soles(extraProductos(productos))} por los demás.` : 'Incluidos en tu plan.'}</p></div>}
             <fieldset className="fichas"><legend>¿Algo más? Se cotiza aparte.</legend>{EXTRAS.map((x) => (
               <label key={x}><input type="checkbox" checked={extras.includes(x)} onChange={() => setExtras(extras.includes(x) ? extras.filter((y) => y !== x) : [...extras, x])} /><span>{x}</span></label>))}</fieldset></>}
-          {paso === 2 && <fieldset className="opciones"><legend className="oculto">Dominio</legend>
+          {paso === 2 && <><p className="explica">Se llama dominio. Es lo que tus clientes escriben para entrar a tu página.</p><fieldset className="opciones"><legend className="oculto">Dominio</legend>
             {([['com', 'tunegocio.com', '+ S/ 73, con hosting por 1 año'], ['pe', 'tunegocio.pe', '+ S/ 125, con hosting por 1 año'], ['sin', 'Sin dominio', 'Ya tengo uno o lo veré después']] as [Dominio, string, string][])
               .filter(([id]) => !(tipo === 'panel' && id === 'sin')).map(([id, t, x]) => (
-                <label key={id}><input type="radio" name="dominio" checked={(r?.dominio ?? dom) === id} onChange={() => setDom(id)} /><span><strong>{t}</strong>{tipo === 'panel' ? (id === 'com' ? 'Incluido en tu plan, con hosting' : '+ S/ 52, con hosting') : x}</span></label>))}</fieldset>}
+                <label key={id}><input type="radio" name="dominio" checked={(r?.dominio ?? dom) === id} onChange={() => setDom(id)} /><span><strong>{t}</strong>{tipo === 'panel' ? (id === 'com' ? 'Incluido en tu plan, con hosting' : '+ S/ 52, con hosting') : x}</span></label>))}</fieldset></>}
           {paso === 3 && <form id="datos" onSubmit={enviar} noValidate>
             {texto('nombre', 'Tu nombre', { autoComplete: 'name' })}{texto('negocio', 'Nombre de tu negocio', { autoComplete: 'organization' })}
             {texto('celular', 'WhatsApp', { type: 'tel', inputMode: 'tel', autoComplete: 'tel' })}{texto('rubro', 'Rubro (opcional)')}

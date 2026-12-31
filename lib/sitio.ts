@@ -1,7 +1,7 @@
 import { calcular, DOMINIO, MANTENIMIENTO, PRODUCTOS_BASE, RENOVACION, soles, type PlanId } from './precios.ts';
 
 export const SITIO = {
-  nombre: 'Yapaweb', dominio: 'yapaweb.com', url: 'https://yapaweb.com',
+  nombre: 'Yapaweb', dominio: 'yapaweb.com', url: process.env.NEXT_PUBLIC_URL || 'https://yapaweb.com',
   lema: 'Más que una página web.', responsable: 'Anthony Burgos Turpo',
   whatsapp: '51961065539', whatsappVisible: '961 065 539',
   correo: '', // Pendiente: cuando exista, por ejemplo hola@yapaweb.com, escríbelo aquí y aparecerá en la web.
@@ -11,7 +11,7 @@ export const wa = (texto: string) => `https://wa.me/${SITIO.whatsapp}?text=${enc
 export const SALUDO = 'Hola, Yapaweb. Estoy interesado en una página web para mi negocio y quisiera recibir información.';
 
 export const MENU = [
-  { t: 'Servicios', h: '/servicios/' }, { t: 'Proyectos', h: '/proyectos/' }, { t: 'Planes', h: '/planes/' },
+  { t: 'Planes', h: '/planes/' }, { t: 'Panel de ventas', h: '/panel-de-ventas/' }, { t: 'Proyectos', h: '/proyectos/' }, { t: 'Servicios', h: '/servicios/' },
   { t: 'Nosotros', h: '/nosotros/' }, { t: 'Contacto', h: '/contacto/' },
 ];
 
@@ -55,42 +55,44 @@ export const PROYECTOS: Proyecto[] = [
       { t: 'Carta en PDF', d: 'La carta completa también se puede descargar.' }] },
 ];
 
-export const PLANES_INFO: { id: PlanId; para: string; incluye: string[] }[] = [
-  { id: 'web', para: 'Para que te encuentren y te escriban.', incluye: ['Diseño con tu logo y colores', 'Productos o servicios con foto y precio', 'Pedidos directo a tu WhatsApp', 'Mapa, horario y redes sociales'] },
-  { id: 'tienda', para: 'Para que armen su pedido solos.', incluye: ['Todo lo de la página web', 'Carrito, buscador y categorías', 'Zonas y costo de delivery', 'Yape, Plin o transferencia, con confirmación manual', 'Hoja sencilla para cambiar productos y precios'] },
-  { id: 'panel', para: 'Para vender y controlar tu stock.', incluye: ['Todo lo de la tienda virtual', 'Ventas de la web y del local', 'Stock que se descuenta y aviso de stock bajo', 'Pedidos: pendiente, pagado, entregado', 'Reporte de ventas por día y por mes', '3 usuarios y una capacitación'] },
+export const PLANES_INFO: { id: PlanId; para: string; ideal: string; incluye: string[] }[] = [
+  { id: 'web', para: 'Quiero que me encuentren y me escriban', ideal: 'restaurantes, hoteles y servicios', incluye: ['Diseño con tu logo y colores', 'Productos o servicios con foto y precio', 'Pedidos directo a tu WhatsApp', 'Mapa, horario y redes sociales'] },
+  { id: 'tienda', para: 'Quiero que hagan su pedido en mi web', ideal: 'ropa, regalos, joyas y comida', incluye: ['Todo lo de la página web', 'Carrito, buscador y categorías', 'Zonas y costo de delivery', 'Yape, Plin o transferencia, con confirmación manual', 'Hoja sencilla para cambiar productos y precios'] },
+  { id: 'panel', para: 'Quiero vender y controlar mi stock', ideal: 'tiendas con local y muchos productos', incluye: ['Todo lo de la tienda virtual', 'Ventas de la web y del local', 'Stock que se descuenta solo y te avisa', 'Pedidos: pendiente, pagado, entregado', 'Reporte de ventas por día y por mes', '3 usuarios y una capacitación'] },
 ];
 
 // Extras reales de la cotización, por plan.
 export const YAPAS: { t: string; en: PlanId[] }[] = [
   { t: 'Boceto antes de pagar', en: ['web', 'tienda', 'panel'] }, { t: 'Pedidos por WhatsApp', en: ['web', 'tienda', 'panel'] },
-  { t: 'Perfecta en celular', en: ['web', 'tienda', 'panel'] }, { t: '50 productos cargados', en: ['web', 'tienda', 'panel'] },
+  { t: 'Perfecta en celular', en: ['web', 'tienda', 'panel'] }, { t: 'Hasta 50 productos cargados', en: ['web', 'tienda', 'panel'] },
   { t: 'Primer mes de soporte', en: ['web', 'tienda', 'panel'] }, { t: '3 cuotas sin intereses', en: ['web', 'tienda', 'panel'] },
   { t: 'Hoja para cambiar precios', en: ['tienda', 'panel'] }, { t: 'Zonas de delivery', en: ['tienda', 'panel'] },
   { t: 'Dominio .com por 1 año', en: ['panel'] }, { t: 'Capacitación', en: ['panel'] }, { t: '3 usuarios', en: ['panel'] },
 ];
 
 export const PASOS = [
-  { t: 'Conversamos', d: 'Me cuentas qué vendes y a quién. Eliges la opción que te conviene.' },
-  { t: 'Me envías tu material', d: 'Logo, fotos, precios y datos de tu negocio. Las fotos las pones tú, listas para usar.' },
-  { t: 'Ves un boceto', d: 'Te muestro una versión previa de tu página antes de que pagues.' },
-  { t: 'Empieza el desarrollo', d: 'Si apruebas el boceto, pagas la primera cuota y construyo tu página.' },
+  { t: 'Conversamos', d: 'Nos cuentas qué vendes y a quién. Eliges la opción que te conviene.' },
+  { t: 'Nos envías tu material', d: 'Logo, fotos, precios y datos de tu negocio. Las fotos las pones tú, listas para usar.' },
+  { t: 'Ves un boceto', d: 'Te mostramos una versión previa de tu página antes de que pagues.' },
+  { t: 'Empieza el desarrollo', d: 'Si apruebas el boceto, pagas la primera cuota y construimos tu página.' },
   { t: 'Revisas y ajustas', d: 'Tienes hasta 2 rondas de ajustes antes de publicar.' },
-  { t: 'Publicamos', d: 'Tu página sale al aire con su dominio y su candado de seguridad.' },
-  { t: 'Te acompaño', d: `El primer mes de soporte está incluido. Después, el mantenimiento es de ${soles(MANTENIMIENTO)} al mes.` },
+  { t: 'Publicamos', d: 'Tu página sale a internet con su dominio y su candado de seguridad.' },
+  { t: 'Te acompañamos', d: `El primer mes de soporte está incluido. Después, el mantenimiento es de ${soles(MANTENIMIENTO)} al mes.` },
 ];
 
 export type Servicio = { id: string; t: string; d: string; items: string[]; precio: string; captura?: string; cta: string };
 export const SERVICIOS: Servicio[] = [
-  { id: 'web', t: 'Páginas web', d: 'La cara de tu negocio en internet: clara, rápida y fácil de encontrar.', items: ['Landing pages', 'Páginas de negocio', 'Páginas corporativas', 'Portafolios profesionales', 'Catálogos digitales'], precio: `Desde ${soles(300)}`, captura: 'hoteles-sagitario', cta: 'Quiero una página web' },
-  { id: 'tiendas', t: 'Tiendas virtuales', d: 'Tu cliente elige, arma su carrito y te llega el pedido completo.', items: ['Catálogo con buscador', 'Carrito de compras', 'Zonas de delivery', 'Gestión de pedidos', 'Control de inventario'], precio: `Desde ${soles(450)}`, captura: 'suplementos-mqg', cta: 'Quiero una tienda virtual' },
-  { id: 'sistemas', t: 'Sistemas a medida', d: 'Cuando una hoja de cálculo ya no alcanza para manejar tu operación.', items: ['Paneles de control', 'Sistemas de reservas', 'Gestión de usuarios', 'Seguimiento GPS', 'Aplicaciones web'], precio: 'Se cotiza según el alcance', cta: 'Quiero un sistema' },
-  { id: 'automatizacion', t: 'Automatización e IA', d: 'Menos tareas repetidas y respuestas más rápidas para tus clientes.', items: ['Chatbots', 'Asistentes virtuales', 'Conexión entre sistemas', 'Procesos automáticos'], precio: 'Se cotiza según el alcance', cta: 'Quiero automatizar' },
-  { id: 'marca', t: 'Marca y diseño', d: 'Que tu negocio se reconozca igual en la web, en el local y en tus redes.', items: ['Logotipos', 'Identidad visual', 'Diseño de interfaces', 'Retoque de fotos de producto'], precio: 'Se cotiza según el alcance', captura: 'silvia-salas', cta: 'Quiero mejorar mi marca' },
+  { id: 'web', t: 'Páginas web', d: 'La cara de tu negocio en internet: clara, rápida y fácil de encontrar.', items: ['Páginas para negocios', 'Páginas para empresas', 'Páginas de una sola campaña', 'Portafolios de tu trabajo', 'Catálogos con precios'], precio: `Desde ${soles(300)}`, captura: 'hoteles-sagitario', cta: 'Quiero una página web' },
+  { id: 'tiendas', t: 'Tiendas virtuales', d: 'Tu cliente elige, arma su carrito y te llega el pedido completo.', items: ['Catálogo con buscador', 'Carrito de compras', 'Zonas de delivery', 'Pedidos ordenados', 'Control de stock, con el panel'], precio: `Desde ${soles(450)}`, captura: 'suplementos-mqg', cta: 'Quiero una tienda virtual' },
+  { id: 'sistemas', t: 'Sistemas a medida', d: 'Cuando el cuaderno o el Excel ya no te alcanzan para manejar el negocio.', items: ['Paneles de control', 'Reservas en línea', 'Usuarios con permisos', 'Seguimiento por GPS', 'Aplicaciones web'], precio: 'Se cotiza según el alcance', cta: 'Quiero un sistema' },
+  { id: 'automatizacion', t: 'Automatización e IA', d: 'Menos tareas repetidas y respuestas más rápidas para tus clientes.', items: ['Respuestas automáticas', 'Asistentes que atienden consultas', 'Sistemas conectados entre sí', 'Tareas que se hacen solas'], precio: 'Se cotiza según el alcance', cta: 'Quiero automatizar' },
+  { id: 'marca', t: 'Marca y diseño', d: 'Que tu negocio se reconozca igual en la web, en el local y en tus redes.', items: ['Logotipos', 'Colores y letras de tu marca', 'Diseño de pantallas y sistemas', 'Retoque de fotos de producto'], precio: 'Se cotiza según el alcance', captura: 'silvia-salas', cta: 'Quiero mejorar mi marca' },
   { id: 'soporte', t: 'Mantenimiento', d: 'Tu página al día, funcionando y con alguien a quien escribirle.', items: ['Soporte por WhatsApp', 'Revisión del sitio', 'Hasta 2 cambios al mes', 'Dominio y hosting'], precio: `${soles(MANTENIMIENTO)} al mes`, cta: 'Quiero mantenimiento' },
 ];
 
 export const PREGUNTAS = [
+  { p: '¿Qué es el dominio y el hosting?', r: 'El dominio es tu dirección en internet, como tunegocio.com. El hosting es el espacio donde vive tu página para que abra a toda hora. Los dos se pagan por año.' },
+  { p: '¿Qué es el panel de ventas?', r: 'Es una pantalla privada para ti y tu equipo. Ahí registras ventas, ves tu stock y sigues tus pedidos. Puedes probar un modelo en esta web, en la sección Panel de ventas.' },
   { p: '¿Cuánto cuesta una página web?', r: `La página web cuesta ${soles(300)} y la tienda virtual ${soles(450)}, sin dominio. La tienda con panel de ventas cuesta ${soles(calcular('panel', 'com').total)} e incluye dominio .com y hosting por 1 año.` },
   { p: '¿Puedo pagar en partes?', r: 'Sí. Puedes pagar en 3 cuotas sin intereses: la primera al aprobar el boceto, la segunda un mes después y la tercera al mes siguiente. Aceptamos Yape, Plin y transferencia.' },
   { p: '¿Veo algo antes de pagar?', r: 'Sí. Te mostramos un boceto o versión previa de tu página. Si no te convence, no pagas nada.' },

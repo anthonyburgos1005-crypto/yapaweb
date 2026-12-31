@@ -29,10 +29,11 @@
     "capturas": "node tools/capturas.mjs",
     "logo": "node tools/logo.mjs",
     "tipos": "tsc --noEmit",
-    "prueba": "node --test pruebas/precios.test.ts pruebas/gestion.test.ts pruebas/base.test.mjs",
+    "prueba": "node --test pruebas/precios.test.ts pruebas/gestion.test.ts pruebas/tienda.test.ts pruebas/base.test.mjs",
     "prueba:web": "node pruebas/web.mjs",
     "demo": "node tools/demo.mjs",
-    "prueba:nube": "node tools/demo.mjs && node tools/nube.mjs && node pruebas/panel.mjs"
+    "prueba:nube": "node tools/demo.mjs && node tools/nube.mjs && node pruebas/panel.mjs",
+    "github": "node tools/github.mjs"
   },
   "type": "module"
 }

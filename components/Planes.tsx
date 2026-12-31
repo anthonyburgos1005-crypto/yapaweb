@@ -1,19 +1,25 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { calcular, MANTENIMIENTO, PLANES, RENOVACION, soles, type Dominio } from '@/lib/precios';
+import { calcular, DOMINIO, MANTENIMIENTO, PLANES, PRODUCTOS_BASE, PRODUCTOS_BLOQUE, PRODUCTOS_BLOQUE_PRECIO, RENOVACION, soles, type Dominio } from '@/lib/precios';
 import { PLANES_INFO } from '@/lib/sitio';
 
 const op: [Dominio, string][] = [['sin', 'Sin dominio'], ['com', 'Con .com'], ['pe', 'Con .pe']];
-export function Planes({ titulo = 'Precios claros, en tres cuotas', como = 'h2' }: { titulo?: string; como?: 'h1' | 'h2' }) {
-  const [dom, setDom] = useState<Dominio>('com');
+const SABER = [
+  ['¿Qué es el dominio y el hosting?', `El dominio es tu dirección en internet, como tunegocio.com. El hosting es el espacio donde vive tu página. Juntos cuestan ${soles(DOMINIO.com)} con .com o ${soles(DOMINIO.pe)} con .pe el primer año.`],
+  ['¿Qué pago después?', `Renovar dominio y hosting cuesta ${soles(RENOVACION.com)} al año con .com o ${soles(RENOVACION.pe)} con .pe. El mantenimiento es de ${soles(MANTENIMIENTO)} al mes desde el segundo mes.`],
+  ['¿Cuántos productos entran?', `Hasta ${PRODUCTOS_BASE}. Cada ${PRODUCTOS_BLOQUE} productos más cuestan ${soles(PRODUCTOS_BLOQUE_PRECIO)}.`],
+  ['¿Qué no incluye?', 'La toma de fotos. Nos las entregas tú, listas para usar.'],
+];
+export function Planes({ titulo = 'Elige según lo que necesitas', como = 'h2' }: { titulo?: string; como?: 'h1' | 'h2' }) {
+  const [dom, setDom] = useState<Dominio>('sin');
   const H = como;
   return (
     <section className="planes" aria-labelledby="t-planes">
       <div className="marco">
         <div className="planes-cab">
           <H id="t-planes" data-rev="">{titulo}</H>
-          <div data-rev=""><p>Elige si quieres incluir tu dominio y hosting por 1 año.</p>
+          <div data-rev=""><p>¿Quieres tu propia dirección en internet, como tunegocio.com?</p>
             <div className="selector" role="group" aria-label="Dominio">{op.map(([id, t]) => <button key={id} aria-pressed={dom === id} onClick={() => setDom(id)}>{t}</button>)}</div></div>
         </div>
         <div className="planes-lista" aria-live="polite">
@@ -21,20 +27,18 @@ export function Planes({ titulo = 'Precios claros, en tres cuotas', como = 'h2' 
             const r = calcular(p.id, dom);
             return (
               <article key={p.id} className={p.id === 'panel' ? 'recomendado' : ''} data-rev="">
-                <div className="plan-nombre"><h3>{PLANES[p.id].nombre}</h3><p>{p.para}</p>{p.id === 'panel' && <p><strong>La que más recomendamos</strong></p>}</div>
+                <h3>{p.para}</h3>
+                <p className="plan-nombre"><strong>{PLANES[p.id].nombre}</strong>{p.id === 'panel' && <span>La que más recomendamos</span>}</p>
+                <p className="cifra" key={r.total}>{soles(r.total)}</p>
+                <p className="plan-cuotas"><strong>3 cuotas: {r.cuotas.map(soles).join(' + ')}</strong><br />{r.dominio === 'sin' ? 'Sin dominio ni hosting' : `Con dominio .${r.dominio} y hosting por 1 año`}</p>
                 <ul>{p.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
-                <div className="plan-precio">
-                  <p className="cifra" key={r.total}>{soles(r.total)}</p>
-                  <p>{r.dominio === 'sin' ? 'Sin dominio ni hosting' : `Con dominio .${r.dominio} y hosting`}<br />3 cuotas: {r.cuotas.map(soles).join(' + ')}<br />Entrega: {PLANES[p.id].entrega}</p>
-                  <Link className="boton" href={`/cotizador/?plan=${p.id}&dominio=${r.dominio}`}>Cotizar este plan</Link>
-                </div>
+                <p className="plan-dato">Ideal para {p.ideal}. Lista en {PLANES[p.id].entrega}.</p>
+                <div className="acciones"><Link className="boton" href={`/cotizador/?plan=${p.id}&dominio=${r.dominio}`}>Cotizar este plan</Link>{p.id === 'panel' && <Link className="enlace" href="/panel-de-ventas/">Probar el panel</Link>}</div>
               </article>);
           })}
-          <article data-rev=""><div className="plan-nombre"><h3>Sistema a medida</h3><p>Para procesos que ninguna plantilla resuelve.</p></div>
-            <ul><li>Paneles y plataformas</li><li>Reservas y usuarios</li><li>Automatizaciones e integraciones</li></ul>
-            <div className="plan-precio"><p className="cifra">A cotizar</p><p>Según el alcance de tu proyecto</p><Link className="boton" href="/cotizador/?plan=sistema">Contar mi proyecto</Link></div></article>
         </div>
-        <p className="nota" data-rev="">El plan con panel siempre incluye dominio y hosting. Mantenimiento: {soles(MANTENIMIENTO)} al mes desde el segundo mes. Renovación de dominio y hosting desde el segundo año: {soles(RENOVACION.com)} con .com o {soles(RENOVACION.pe)} con .pe. Incluye hasta 50 productos; cada 30 más, S/&nbsp;10. No incluye toma de fotos.</p>
+        <p className="aparte" data-rev="">¿Necesitas otra cosa, como reservas o un sistema propio? <Link className="enlace" href="/cotizador/?plan=sistema">Cuéntanos y lo cotizamos</Link></p>
+        <dl className="saber">{SABER.map(([t, d]) => <div key={t} data-rev=""><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
     </section>
   );

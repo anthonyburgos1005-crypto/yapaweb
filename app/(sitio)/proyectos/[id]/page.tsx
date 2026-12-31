@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Flecha } from '@/components/Flecha';
 import { Visor } from '@/components/Visor';
+import { BASE } from '@/lib/base';
 import { meta } from '@/lib/meta';
 import { PROYECTOS } from '@/lib/sitio';
 type Q = { params: Promise<{ id: string }> };
@@ -23,4 +24,4 @@ export default async function P({ params }: Q) {
       <dl>{p.detalle.map((d) => <div key={d.t} data-rev=""><dt>{d.t}</dt><dd>{d.d}</dd></div>)}</dl></section>
     <section className="siguiente" style={{ background: s.fondo }} aria-labelledby="t-sig"><Link href={`/proyectos/${s.id}/`} className={`marco${s.id === 'hoteles-sagitario' ? '' : ' oscuro'}`}><h2 id="t-sig">Siguiente: {s.nombre}</h2><Ventanita id={s.id} nombre={s.nombre} /></Link></section></div>);
 }
-function Ventanita({ id, nombre }: { id: string; nombre: string }) { return <img src={`/proyectos/${id}-escritorio.webp`} alt={`Portada de ${nombre}`} width={1200} height={750} loading="lazy" />; }
+function Ventanita({ id, nombre }: { id: string; nombre: string }) { return <img src={`${BASE}/proyectos/${id}-escritorio.webp`} alt={`Portada de ${nombre}`} width={1200} height={750} loading="lazy" />; }
