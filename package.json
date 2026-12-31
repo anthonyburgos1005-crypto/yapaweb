@@ -1,0 +1,38 @@
+{
+  "name": "yapaweb",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "fontkit": "^3.1.1",
+    "geist": "^1.10.0",
+    "motion": "^15.1.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node tools/arreglar.mjs",
+    "ver": "node tools/servir.mjs",
+    "capturas": "node tools/capturas.mjs",
+    "logo": "node tools/logo.mjs",
+    "tipos": "tsc --noEmit",
+    "prueba": "node --test pruebas/precios.test.ts pruebas/gestion.test.ts pruebas/base.test.mjs",
+    "prueba:web": "node pruebas/web.mjs",
+    "demo": "node tools/demo.mjs",
+    "prueba:nube": "node tools/demo.mjs && node tools/nube.mjs && node pruebas/panel.mjs"
+  },
+  "type": "module"
+}

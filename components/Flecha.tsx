@@ -1,0 +1,1 @@
+export const Flecha = () => (<svg className="flecha" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>);

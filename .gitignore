@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+capturas
+.taste-skill
+*.tsbuildinfo
+next-env.d.ts
+out-*
+.env*.local
+# Documentos privados: el contrato lleva DNI. No subir a GitHub.
+documentos/contrato.html
+*.pdf

@@ -1,16 +1,39 @@
-# Yapa Web
+# Yapaweb
 
-Página de Yapa Web: páginas web para negocios de todo el Perú.
+Sitio público de Yapaweb: Next.js (App Router), TypeScript estricto y Motion. Se exporta como archivos estáticos, así que funciona en cualquier hosting.
 
-- `index.html`: la página completa (diseño, textos e interacción).
-- `muestras/`: capturas de las páginas de muestra, en computadora y celular.
-- `icon.png` y `og.jpg`: el ícono de la pestaña y la imagen que aparece al compartir el enlace.
+## Publicar en yapaweb.com
+1. Registra el dominio y contrata un hosting con SSL.
+2. `npm install` y luego `npm run build`. La web queda en la carpeta `out/`.
+3. Sube **el contenido** de `out/` a `public_html` (o la carpeta pública de tu hosting).
+4. Configura `404.html` como página de error, si tu hosting lo pide.
+5. Registra `https://yapaweb.com/sitemap.xml` en Google Search Console.
 
-## Datos que se cambian a mano
+## Trabajar en tu computadora
+Necesitas Node 22 o superior.
+- `npm run dev`: editar y ver cambios al momento.
+- `npm run build` y `npm run ver`: ver la versión final en http://localhost:4321
+- `npm run demo` y `node tools/servir.mjs out-demo 4331`: probar el panel con datos inventados en http://localhost:4331/panel/
+- `npm run prueba`: comprueba precios, cuotas y permisos de la base. `npm run prueba:nube`: prueba el panel de punta a punta. `npm run prueba:web`: prueba el sitio en el navegador (con `npm run ver` abierto).
 
-Dentro de `index.html`, casi al final, están `WA_NUMBER` (el WhatsApp) e `IG_URL` (el Instagram).
-Los precios están en el objeto `PLANS` y en la sección `#precios`.
+## Dónde se cambia cada cosa
+- Precios: `lib/precios.ts`
+- WhatsApp, correo, redes, textos, proyectos y preguntas: `lib/sitio.ts`
+- Colores y diseño: `app/estilos.css` (web) y `app/panel/panel.css` (panel)
+- Cotización, contrato y guía en PDF: `documentos/*.html`, luego `node tools/documentos.mjs`
+- Capturas de proyectos: `public/proyectos/`. Logos: `public/marca/`
+- Tarjeta, volante y lista de recursos: `node tools/imprenta.mjs`
 
-## Publicación
+## Panel administrador y área de clientes
+Están en `/panel/`. Se activan al conectar Supabase: sigue `documentos/Guia_panel_Yapaweb.pdf`. Sin los datos de `.env.local`, la web funciona igual, el cotizador envía por WhatsApp y `/panel/` avisa que aún no está activo.
+- Tablas y permisos: `supabase/migrations/0001_inicio.sql`. El administrador ve todo; cada cliente, solo lo suyo; el público solo puede enviar una solicitud.
+- El correo de la ficha del cliente debe ser igual al de su usuario en Supabase.
+- La clave `publishable` es pública por diseño. La clave `secret` no se usa en este proyecto.
 
-El sitio se publica con GitHub Pages desde la rama `main`, carpeta raíz.
+## Decisiones técnicas
+- CSS propio en lugar de Tailwind: menos código para una web de este tamaño.
+- Todo son archivos estáticos: la seguridad del panel la pone la base de datos, no la pantalla.
+- En Windows, Next exporta algunos archivos de navegación con otro nombre; `tools/arreglar.mjs` lo corrige al compilar.
+
+## Pendiente
+Avisos automáticos por correo, archivos adjuntos, asistente con IA, correo corporativo, redes sociales y analítica.
